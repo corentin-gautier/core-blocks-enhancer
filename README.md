@@ -149,6 +149,10 @@ npm run test    # starts a local WordPress with wp-env
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/), releases are cut with `npx standard-version`, which bumps the version in the plugin header, `composer.json` and `package.json`.
 
+## Support
+
+If Core Blocks Enhancer is useful to you, you can support my work with a small donation on [Ko-fi](https://ko-fi.com/corentingautier). Thank you!
+
 ## License
 
 [GPL-3.0](LICENSE)
