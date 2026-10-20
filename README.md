@@ -6,6 +6,12 @@ The options show up in the block sidebar of the blocks you already use. Nothing 
 
 **[Documentation site](https://corentin-gautier.github.io/core-blocks-enhancer/)** · [Changelog](CHANGELOG.md)
 
+## Support
+
+If Core Blocks Enhancer is useful to you, you can support my work with a small donation on [Ko-fi](https://ko-fi.com/corentingautier). Thank you!
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/corentingautier)
+
 ## Features
 
 | Block | What is added |
@@ -148,10 +154,6 @@ npm run test    # starts a local WordPress with wp-env
 | `docs/` | The documentation site, served by GitHub Pages |
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/), releases are cut with `npx standard-version`, which bumps the version in the plugin header, `composer.json` and `package.json`.
-
-## Support
-
-If Core Blocks Enhancer is useful to you, you can support my work with a small donation on [Ko-fi](https://ko-fi.com/corentingautier). Thank you!
 
 ## License
 
