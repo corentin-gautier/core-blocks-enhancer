@@ -4,7 +4,7 @@ Adds accessibility, SEO and performance options to the WordPress core blocks (Gu
 
 The options show up in the block sidebar of the blocks you already use. Nothing changes on a block until you turn an option on, except for the two automatic enhancements (tables and YouTube embeds).
 
-**[Documentation site](https://corentin-gautier.github.io/core-blocks-enhancer/)** · [Changelog](CHANGELOG.md)
+**[Documentation site](https://corentingautier.dev/core-blocks-enhancer/)** · [Changelog](CHANGELOG.md)
 
 ## Support
 
