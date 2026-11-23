@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.9.1](https://github.com/corentin-gautier/core-blocks-enhancer/compare/v1.9.0...v1.9.1) (2026-11-23)
+
+
+### Bug Fixes
+
+* open external links in a new tab ([db20a76](https://github.com/corentin-gautier/core-blocks-enhancer/commit/db20a76b1fdca74e81891e72a0dd6c9ecc10390a))
+
 ## [1.9.0](https://github.com/corentin-gautier/core-blocks-enhancer/compare/v1.8.0...v1.9.0) (2026-09-26)
 
 
