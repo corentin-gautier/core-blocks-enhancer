@@ -23,6 +23,7 @@
     "build": "npm run build-blocks && npm run build-front",
     "build-blocks": "npx wp-scripts build",
     "build-front": "npx rollup --config rollup.config.mjs",
-    "zip": "npm run build && npx bestzip core-blocks-enhancer.zip core-blocks-enhancer.php build lib views README.md LICENSE composer.json"
+    "zip": "npm run build && npx bestzip core-blocks-enhancer.zip core-blocks-enhancer.php build lib views README.md LICENSE composer.json",
+    "release": "npx --yes standard-version && git push --follow-tags origin main && gh workflow run build -R corentin-gautier/composer-repo"
   }
 }

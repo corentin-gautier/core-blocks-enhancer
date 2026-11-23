@@ -21,12 +21,13 @@ type: guide
 
 ## Versioning
 
-- Conventional Commits; release with `npx standard-version`.
+- Conventional Commits; release with `npm run release` (`standard-version`, push with tags, then rebuild of the Composer repository). Commit `build/` first.
 - `.versionrc` bumps three files: plugin header (`core-blocks-enhancer.php`, via `updater.js`), `composer.json`, `package.json`.
 - `CHANGELOG.md` is generated.
 
 ## Distribution
 
-- GitHub: Git clone or Composer VCS repository (`cgsoft/core-blocks-enhancer`, type `wordpress-plugin`, not on Packagist). Commands: README, "Installation".
+- Composer: the static repository `https://corentingautier.dev/composer-repo` (`cgsoft/core-blocks-enhancer`, type `wordpress-plugin`, not on Packagist), which serves the tag archives: `.gitattributes` `export-ignore` keeps the dev files out. Commands: README, "Installation".
+- GitHub: Git clone.
 - `.gitlab-ci.yml`: on a tag, pushes the package to a Nexus Composer registry (credentials from CI variables), excluding `src`, `docs` and dev files.
 - Zip upload from the Plugins screen.

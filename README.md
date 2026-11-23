@@ -120,7 +120,7 @@ Whichever method you use, activate **Core Blocks Enhancer** in the Plugins scree
 The package is not on Packagist, so declare the GitHub repository first:
 
 ```sh
-composer config repositories.core-blocks-enhancer vcs https://github.com/corentin-gautier/core-blocks-enhancer
+composer config repositories.corentin-gautier composer https://corentingautier.dev/composer-repo
 composer require cgsoft/core-blocks-enhancer
 ```
 
@@ -153,7 +153,7 @@ npm run test    # starts a local WordPress with wp-env
 | `views/` | PHP templates |
 | `docs/` | The documentation site, served by GitHub Pages |
 
-Commits follow [Conventional Commits](https://www.conventionalcommits.org/), releases are cut with `npx standard-version`, which bumps the version in the plugin header, `composer.json` and `package.json`.
+Commits follow [Conventional Commits](https://www.conventionalcommits.org/), releases are cut with `npm run release`: `standard-version` bumps the version in the plugin header, `composer.json` and `package.json`, tags, pushes, and updates the [Composer repository](https://github.com/corentin-gautier/composer-repo).
 
 ## License
 
