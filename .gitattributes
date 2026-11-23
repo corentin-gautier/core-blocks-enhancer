@@ -1,0 +1,14 @@
+# Left out of the archive composer installs: the plugin only needs what the zip script ships
+/.gitattributes export-ignore
+/.github export-ignore
+/.gitignore export-ignore
+/.gitlab-ci.yml export-ignore
+/.versionrc export-ignore
+/CHANGELOG.md export-ignore
+/backlog export-ignore
+/docs export-ignore
+/src export-ignore
+/package.json export-ignore
+/package-lock.json export-ignore
+/rollup.config.mjs export-ignore
+/updater.js export-ignore
