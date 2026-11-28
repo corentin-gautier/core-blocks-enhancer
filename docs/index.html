@@ -49,55 +49,30 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c8f031'/%3E%3Cpath d='M9 9h6v6H9zM17 17h6v6h-6z' fill='%23111110'/%3E%3Cpath d='M17 9h6v6h-6zM9 17h6v6H9z' fill='%23111110' opacity='.45'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://corentingautier.dev/design-system/ds.css">
 <style>
-  /* This site's own pieces, on top of the design system (ds.css) */
 
   /* Hero: waves behind the title, facts left, pitch on the column 7 axis */
-  .hero { position: relative; padding-top: clamp(3rem, calc(6.7 * var(--vw)), 6rem); }
-  .hero__kicker { position: relative; display: block; margin-bottom: 1.25rem; }
-  .hero__title { position: relative; text-wrap: balance; }
+  .hero__title { text-wrap: balance; }
   .hero__facts { margin-top: clamp(2.5rem, calc(5 * var(--vw)), 4.5rem); }
-  .hero__text { position: relative; margin-top: 2rem; font-size: 1.2rem; line-height: 1.5; }
-  .actions { gap: 0.75rem; margin-top: 1.75rem; }
 
   /* Jump links to each block: one, two then three per line */
-  .index { display: grid; grid-template-columns: subgrid; margin-top: clamp(3rem, calc(5.5 * var(--vw)), 5rem); }
-  .index .list { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; border-bottom: 1px solid var(--line); }
-  .index .list > li { grid-column: span 12; padding: 0; }
-  .index .list > li:last-child { border-bottom: 0; }
-  .index .list a { display: block; height: 100%; padding-block: 1rem; color: var(--muted); font-weight: 400; text-decoration: none; }
-  .index strong { display: block; }
-  .index a:hover strong { text-decoration: underline 2px var(--accent); text-underline-offset: 0.2em; }
-
-  /* Ko-fi */
+  .index { margin-top: clamp(3rem, calc(5.5 * var(--vw)), 5rem); }
 
   /* Features: title and screenshot left, text on the column 7 axis */
   .features > li { align-items: start; }
   .rows .prose p { font-size: var(--t-body); }
   .rows .prose p[tag] { font-size: var(--t-tag); }
   .feature__shot img { border: 1px solid var(--line); background: #fff; }
-  .prose .chips { padding-left: 0; list-style: none; }
-  .chips .chip--auto { border-color: var(--accent); color: var(--accent); }
-  .prose kbd { padding: 0.1em 0.3em; border: 1px solid var(--line); border-radius: 3px; color: var(--fg); }
-  .prose :not(pre) > code { overflow-wrap: anywhere; }
 
-  /* Install: numbered steps */
-  .steps .row__head { align-self: start; }
-  .steps .row__year { color: var(--accent); }
-  .note { margin-top: 2.5rem; padding-left: 1rem; border-left: 2px solid var(--accent); font-size: var(--t-small); }
-
-  @media (min-width: 48rem) {
-    .index .list > li { grid-column: span 6; }
-  }
+  /* Install: numbered rows */
+  .install-steps .row__head { align-self: start; }
+  .note { margin-top: 2.5rem; }
 
   @media (min-width: 62rem) {
     .hero__title { grid-column: 1 / 9; }
-    .hero__facts { grid-column: 1 / 7; }
-    .hero__text { grid-column: 7 / 12; margin-top: clamp(2.5rem, calc(5 * var(--vw)), 4.5rem); }
-    .index .list > li { grid-column: span 4; }
     .feature { grid-template-rows: auto 1fr; }
     .feature .row__body { grid-row: 1 / span 2; }
     .feature__shot { grid-column: 1 / 6; }
-    .note { grid-column: 7 / 12; }
+    .note { margin-top: 2.5rem; }
   }
 </style>
 </head>
@@ -145,13 +120,13 @@
     </div>
 
     <nav class="index" aria-label="Features by block">
-      <ul class="list">
-        <li><a href="#images"><strong>Image, Media &amp; Text</strong>Alt text for ranking, lazy loading</a></li>
-        <li><a href="#obfuscate"><strong>Button, Paragraph</strong>Link obfuscation</a></li>
-        <li><a href="#button-icon"><strong>Button</strong>Icon and aria-label</a></li>
-        <li><a href="#heading"><strong>Heading</strong>Aria heading level override</a></li>
-        <li><a href="#table"><strong>Table</strong>Scoped header cells, automatic</a></li>
-        <li><a href="#youtube"><strong>YouTube embed</strong>Click-to-load player, automatic</a></li>
+      <ul>
+        <li><a href="#images"><strong>Image, Media &amp; Text</strong><span>Alt text for ranking, lazy loading</span></a></li>
+        <li><a href="#obfuscate"><strong>Button, Paragraph</strong><span>Link obfuscation</span></a></li>
+        <li><a href="#button-icon"><strong>Button</strong><span>Icon and aria-label</span></a></li>
+        <li><a href="#heading"><strong>Heading</strong><span>Aria heading level override</span></a></li>
+        <li><a href="#table"><strong>Table</strong><span>Scoped header cells, automatic</span></a></li>
+        <li><a href="#youtube"><strong>YouTube embed</strong><span>Click-to-load player, automatic</span></a></li>
       </ul>
     </nav>
   </section>
@@ -231,7 +206,7 @@
       <li class="feature" id="table">
         <div class="row__head" flex="center"><h3 class="row__title">Accessible table headers</h3></div>
         <div class="row__body prose">
-          <ul class="chips" flex="wrap"><li>Accessibility</li><li class="chip--auto">Automatic</li></ul>
+          <ul class="chips" flex="wrap"><li>Accessibility</li><li accent>Automatic</li></ul>
           <p>Every <code>&lt;th&gt;</code> of the Table block gets <code>scope="col"</code>.</p>
         </div>
       </li>
@@ -239,7 +214,7 @@
       <li class="feature" id="youtube">
         <div class="row__head" flex="center"><h3 class="row__title">Lazy YouTube embeds</h3></div>
         <div class="row__body prose">
-          <ul class="chips" flex="wrap"><li>Performance</li><li class="chip--auto">Automatic</li></ul>
+          <ul class="chips" flex="wrap"><li>Performance</li><li accent>Automatic</li></ul>
           <p>The YouTube iframe is replaced with a link showing the video thumbnail. The player is only loaded when the visitor clicks it, so nothing from the YouTube player is downloaded on page load.</p>
           <ul>
             <li>Supports <code>youtu.be/ID</code>, <code>youtube.com/watch?v=ID</code>, <code>/embed/ID</code>, <code>/shorts/ID</code> and <code>/live/ID</code> URLs.</li>
@@ -271,9 +246,9 @@
       <p>Requires PHP 7.4 or later. The built files are in the repository, so there is no build step.</p>
     </div>
 
-    <ol class="rows steps">
+    <ol class="rows install-steps">
       <li>
-        <div class="row__head" flex="center"><p class="row__year" aria-hidden="true">01</p></div>
+        <div class="row__head" flex="center"><p class="row__year" accent aria-hidden="true">01</p></div>
         <div class="row__body prose">
           <p><strong>With Composer.</strong> The package is not on Packagist, so declare the GitHub repository first.</p>
           <pre><code>composer config repositories.core-blocks-enhancer vcs https://github.com/corentin-gautier/core-blocks-enhancer
@@ -285,13 +260,13 @@ git clone https://github.com/corentin-gautier/core-blocks-enhancer.git</code></p
         </div>
       </li>
       <li>
-        <div class="row__head" flex="center"><p class="row__year" aria-hidden="true">02</p></div>
+        <div class="row__head" flex="center"><p class="row__year" accent aria-hidden="true">02</p></div>
         <div class="row__body prose">
           <p>Activate <strong>Core Blocks Enhancer</strong> in the Plugins screen.</p>
         </div>
       </li>
       <li>
-        <div class="row__head" flex="center"><p class="row__year" aria-hidden="true">03</p></div>
+        <div class="row__head" flex="center"><p class="row__year" accent aria-hidden="true">03</p></div>
         <div class="row__body prose">
           <p>Open a post and select an image, button, paragraph or heading. The new panels are in the block sidebar.</p>
         </div>
