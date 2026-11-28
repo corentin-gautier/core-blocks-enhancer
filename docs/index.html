@@ -90,6 +90,7 @@
   }
 
   @media (min-width: 62rem) {
+    .hero__title { grid-column: 1 / 9; }
     .hero__facts { grid-column: 1 / 7; }
     .hero__text { grid-column: 7 / 12; margin-top: clamp(2.5rem, calc(5 * var(--vw)), 4.5rem); }
     .index .list > li { grid-column: span 4; }
@@ -125,8 +126,9 @@
   <section class="hero section grid">
     <h1 class="hero__title display">
       <small class="hero__kicker tag">Free WordPress plugin · Gutenberg core blocks</small>
-      WordPress core blocks, with the <span class="voice-design">options</span> they are <span class="mark">missing</span>
+      WordPress core blocks, with the options they are <span class="mark">missing</span>
     </h1>
+    <svg class="hero__waves" data-waves="blocks"></svg>
 
     <ul class="hero__facts facts">
       <li><span class="tag">price</span><strong>Free, open source</strong></li>
