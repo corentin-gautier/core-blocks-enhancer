@@ -73,7 +73,7 @@
   /* Features: title and screenshot left, text on the column 7 axis */
   .features > li { align-items: start; }
   .rows .prose p { font-size: var(--t-body); }
-  .rows .prose p.tag { font-size: var(--t-tag); }
+  .rows .prose p[tag] { font-size: var(--t-tag); }
   .feature__shot img { border: 1px solid var(--line); background: #fff; }
   .prose .chips { padding-left: 0; list-style: none; }
   .chips .chip--auto { border-color: var(--accent); color: var(--accent); }
@@ -104,7 +104,7 @@
 <body id="top">
 <a class="skip-link" href="#content">Skip to content</a>
 
-<header class="site-header grid grid--band">
+<header class="site-header" grid="band">
   <a class="wordmark" href="#top">
     <span class="wordmark__mark" aria-hidden="true">
       <svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 9h6v6H9zM17 17h6v6h-6z" fill="currentColor"/><path d="M17 9h6v6h-6zM9 17h6v6H9z" fill="currentColor" opacity=".45"/></svg>
@@ -118,22 +118,22 @@
       <li><a href="https://github.com/corentin-gautier/core-blocks-enhancer/blob/main/CHANGELOG.md" rel="noopener" target="_blank">Changelog</a></li>
     </ul>
   </nav>
-  <p class="site-header__end small"><a href="https://github.com/corentin-gautier/core-blocks-enhancer" rel="noopener" target="_blank">GitHub</a></p>
+  <p class="site-header__end" small><a href="https://github.com/corentin-gautier/core-blocks-enhancer" rel="noopener" target="_blank">GitHub</a></p>
 </header>
 
 <main id="content">
 
-  <section class="hero section grid">
-    <h1 class="hero__title display">
-      <small class="hero__kicker tag">Free WordPress plugin · Gutenberg core blocks</small>
-      WordPress core blocks, with the options they are <span class="mark">missing</span>
+  <section class="hero" grid section>
+    <h1 class="hero__title" display>
+      <small class="hero__kicker" tag>Free WordPress plugin · Gutenberg core blocks</small>
+      WordPress core blocks, with the options they are <span mark>missing</span>
     </h1>
     <svg class="hero__waves" data-waves="blocks"></svg>
 
     <ul class="hero__facts facts">
-      <li><span class="tag">price</span><strong>Free, open source</strong></li>
-      <li><span class="tag">requires</span><strong>PHP 7.4+</strong></li>
-      <li><span class="tag">license</span><strong>GPL-3.0</strong></li>
+      <li><span tag>price</span><strong>Free, open source</strong></li>
+      <li><span tag>requires</span><strong>PHP 7.4+</strong></li>
+      <li><span tag>license</span><strong>GPL-3.0</strong></li>
     </ul>
 
     <div class="hero__text">
@@ -156,8 +156,8 @@
     </nav>
   </section>
 
-  <aside class="support band grid grid--band" aria-label="Support the project">
-    <div class="support__lead"><svg class="support__cup" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="currentColor" d="M2.5 5.5h15v7.5a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z"/><path fill="none" stroke="currentColor" stroke-width="2" d="M17.5 8h1.25a2.75 2.75 0 0 1 0 5.5H17.5"/><path fill="#ff5e5b" d="M10 15c-2-1.3-3.6-2.7-3.6-4.4a1.9 1.9 0 0 1 3.6-.9 1.9 1.9 0 0 1 3.6.9c0 1.7-1.6 3.1-3.6 4.4z"/></svg><p class="subtitle">Enjoying Core Blocks Enhancer?</p></div>
+  <aside class="support" grid="band" band aria-label="Support the project">
+    <div class="support__lead"><svg class="support__cup" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="currentColor" d="M2.5 5.5h15v7.5a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z"/><path fill="none" stroke="currentColor" stroke-width="2" d="M17.5 8h1.25a2.75 2.75 0 0 1 0 5.5H17.5"/><path fill="#ff5e5b" d="M10 15c-2-1.3-3.6-2.7-3.6-4.4a1.9 1.9 0 0 1 3.6-.9 1.9 1.9 0 0 1 3.6.9c0 1.7-1.6 3.1-3.6 4.4z"/></svg><p subtitle>Enjoying Core Blocks Enhancer?</p></div>
     <div class="support__body">
       <p>Core Blocks Enhancer is free and open source. If it saves you time on your WordPress projects, you can support its development with a coffee on Ko-fi. Thank you!</p>
       <a class="button" href="https://ko-fi.com/corentingautier" rel="noopener" target="_blank">Support me on Ko-fi →</a>
@@ -165,9 +165,9 @@
   </aside>
 
 
-  <section id="features" class="section grid">
+  <section id="features" grid section>
     <div class="sec-head">
-      <div class="row__head"><svg width="64" height="64" data-sign="wordpress"></svg><h2 class="section-title">What the plugin adds to each block</h2></div>
+      <div class="row__head"><svg width="64" height="64" data-sign="wordpress"></svg><h2 section-title>What the plugin adds to each block</h2></div>
       <p>Each option lives in the sidebar of the block it applies to.</p>
     </div>
 
@@ -176,7 +176,7 @@
         <div class="row__head"><h3 class="row__title">Image SEO and lazy loading</h3></div>
         <div class="row__body prose">
           <ul class="chips"><li>SEO</li><li>Performance</li></ul>
-          <p class="tag">Image and Media &amp; Text blocks, "SEO &amp; Performance" panel</p>
+          <p tag>Image and Media &amp; Text blocks, "SEO &amp; Performance" panel</p>
           <p><strong>Use for ranking</strong> adds <code>aria-hidden="true"</code> to an illustrative image, so its alt text can be written for search engines without being read by assistive technologies.</p>
           <p><strong>Lazy load</strong>, on the Image block, forces <code>loading="lazy"</code> and removes any <code>fetchpriority</code> attribute.</p>
         </div>
@@ -187,7 +187,7 @@
         <div class="row__head"><h3 class="row__title">Link obfuscation</h3></div>
         <div class="row__body prose">
           <ul class="chips"><li>SEO</li></ul>
-          <p class="tag">Button and Paragraph blocks, "SEO Options" panel</p>
+          <p tag>Button and Paragraph blocks, "SEO Options" panel</p>
           <p>Removes the links from the markup served to robots. Each <code>href</code> is replaced with a base64 encoded attribute, and a small front script opens the URL on click or on <kbd>Enter</kbd>.</p>
           <pre><code>&lt;a is="obf-link" role="link" tabindex="0"
    encoded-url="aHR0cHM6Ly9leGFtcGxlLmNvbQ=="&gt;Link&lt;/a&gt;</code></pre>
@@ -204,7 +204,7 @@
         <div class="row__head"><h3 class="row__title">Button icons and aria-label</h3></div>
         <div class="row__body prose">
           <ul class="chips"><li>Design</li><li>Accessibility</li></ul>
-          <p class="tag">Button block, "Button icon" and "Accessibility" panels</p>
+          <p tag>Button block, "Button icon" and "Accessibility" panels</p>
           <p>Pick any image from the media library and place it left or right of the button text.</p>
           <ul>
             <li><strong>SVG icons</strong> are used as a mask, so they can take a color or a gradient from the theme palette. "Don't replace colors" keeps the colors of the file.</li>
@@ -221,7 +221,7 @@
         <div class="row__head"><h3 class="row__title">Aria heading level</h3></div>
         <div class="row__body prose">
           <ul class="chips"><li>Accessibility</li></ul>
-          <p class="tag">Heading block, "Accessibility Options" panel</p>
+          <p tag>Heading block, "Accessibility Options" panel</p>
           <p>Overrides the level announced to assistive technologies with <code>role="heading"</code> and <code>aria-level</code>, so a heading can look like an <code>h2</code> and be announced as an <code>h4</code>.</p>
           <p>"None" sets <code>role="presentation"</code> to take the heading out of the document outline.</p>
         </div>
@@ -263,11 +263,11 @@
     </ul>
   </section>
 
-  <div class="grid"><svg class="rule" data-rule></svg></div>
+  <div grid><svg class="rule" data-rule></svg></div>
 
-  <section id="install" class="section grid">
+  <section id="install" grid section>
     <div class="sec-head">
-      <h2 class="section-title">Install the WordPress plugin</h2>
+      <h2 section-title>Install the WordPress plugin</h2>
       <p>Requires PHP 7.4 or later. The built files are in the repository, so there is no build step.</p>
     </div>
 
@@ -302,7 +302,7 @@ git clone https://github.com/corentin-gautier/core-blocks-enhancer.git</code></p
   </section>
 </main>
 
-<footer class="site-footer grid">
+<footer class="site-footer" grid>
   <p>Core Blocks Enhancer, by <a href="https://corentingautier.dev/">Corentin Gautier</a>. Released under the <a href="https://github.com/corentin-gautier/core-blocks-enhancer/blob/main/LICENSE" rel="noopener" target="_blank">GPL-3.0</a> license.</p>
   <p><a href="https://github.com/corentin-gautier/core-blocks-enhancer/issues" rel="noopener" target="_blank">Report an issue</a> · <a href="https://ko-fi.com/corentingautier" rel="noopener" target="_blank">Support on Ko-fi</a></p>
 </footer>
