@@ -26,7 +26,7 @@ flowchart LR
 | `lib/render.php` | `CoreBlockEnhancerRenderer`, one static `render_{block}` per block |
 | `views/` | PHP templates (`image.php` for raster button icons) |
 | `build/` | Built assets, committed |
-| `docs/` | Documentation site (GitHub Pages) |
+| `docs/` | Documentation site (GitHub Pages), see [Documentation site](/documentation/5/documentation-site) |
 
 ## Editor side
 

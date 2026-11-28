@@ -17,3 +17,4 @@ Core Blocks Enhancer is a WordPress plugin that adds accessibility, SEO and perf
 ## Working on it
 
 - [Development and release](/documentation/4/development-and-release): build, local WordPress, zip, versioning, publishing
+- [Documentation site](/documentation/5/documentation-site): the `docs/` page, its styling on the shared design system

@@ -17,8 +17,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Core Blocks Enhancer: WordPress core blocks, with the options they are missing">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f4f3ee" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e0f0c" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#111110">
 <meta name="google-site-verification" content="ZzQ0D93tWYmlaJGBHx_q1Hk4xZMRt_zgjYe9ATnlUfM" />
 <script type="application/ld+json">
 {
@@ -46,192 +46,157 @@
   ]
 }
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c8f031'/%3E%3Cpath d='M9 9h6v6H9zM17 17h6v6h-6z' fill='%23111210'/%3E%3Cpath d='M17 9h6v6h-6zM9 17h6v6H9z' fill='%23111210' opacity='.45'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c8f031'/%3E%3Cpath d='M9 9h6v6H9zM17 17h6v6h-6z' fill='%23111110'/%3E%3Cpath d='M17 9h6v6h-6zM9 17h6v6H9z' fill='%23111110' opacity='.45'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://corentingautier.dev/design-system/ds.css">
 <style>
-  :root {
-    --bg: #f4f3ee;
-    --surface: #fbfaf6;
-    --text: #111210;
-    --muted: #55584f;
-    --border: #c9c9be;
-    --accent: #c8f031;
-    --on-accent: #111210;
-    --accent-text: #3f6212;
-    --code-bg: #e8e7df;
-    --screen: #111210;
-    --marker: linear-gradient(transparent 60%, var(--accent) 60% 92%, transparent 92%);
-    --marker-ink: currentColor;
-    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-    --rule: 1.5px;
+  /* This site's own pieces, on top of the design system (ds.css) */
+
+  /* Hero: waves behind the title, facts left, pitch on the column 7 axis */
+  .hero { position: relative; padding-top: clamp(3rem, calc(6.7 * var(--vw)), 6rem); }
+  .hero__waves { position: absolute; top: 2.5rem; right: 0; width: min(54%, 45rem); height: auto; aspect-ratio: 720 / 500; }
+  .hero__kicker { position: relative; display: block; margin-bottom: 1.25rem; }
+  .hero__title { position: relative; text-wrap: balance; }
+  .hero__facts { margin-top: clamp(2.5rem, calc(5 * var(--vw)), 4.5rem); }
+  .hero__text { position: relative; margin-top: 2rem; font-size: 1.2rem; line-height: 1.5; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+
+  /* Jump links to each block: one, two then three per line */
+  .index { display: grid; grid-template-columns: subgrid; margin-top: clamp(3rem, calc(5.5 * var(--vw)), 5rem); }
+  .index .list { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; border-bottom: 1px solid var(--line); }
+  .index .list > li { grid-column: span 12; padding: 0; }
+  .index .list > li:last-child { border-bottom: 0; }
+  .index .list a { display: block; height: 100%; padding-block: 1rem; color: var(--muted); font-weight: 400; text-decoration: none; }
+  .index strong { display: block; }
+  .index a:hover strong { text-decoration: underline 2px var(--accent); text-underline-offset: 0.2em; }
+
+  /* Ko-fi */
+  .support { align-items: center; row-gap: 1.5rem; padding-block: clamp(2.5rem, calc(4.5 * var(--vw)), 4rem); }
+  .support__lead { display: flex; align-items: center; gap: 1.25rem; }
+  .support__lead svg { flex: none; width: 3rem; height: 3rem; }
+  .support__text p { color: var(--muted); }
+  .support__text .button { margin-top: 1.25rem; }
+
+  /* Features: title and screenshot left, text on the column 7 axis */
+  .features > li { align-items: start; }
+  .rows .prose p { font-size: var(--t-body); }
+  .rows .prose p.tag { font-size: var(--t-tag); }
+  .feature__shot img { border: 1px solid var(--line); background: #fff; }
+  .prose .chips { padding-left: 0; list-style: none; }
+  .chips .chip--auto { border-color: var(--accent); color: var(--accent); }
+  .prose kbd { padding: 0.1em 0.3em; border: 1px solid var(--line); border-radius: 3px; color: var(--fg); }
+  .prose :not(pre) > code { overflow-wrap: anywhere; }
+
+  /* Install: numbered steps */
+  .steps .row__head { align-self: start; }
+  .steps .row__year { color: var(--accent); }
+  .note { margin-top: 2.5rem; padding-left: 1rem; border-left: 2px solid var(--accent); font-size: var(--t-small); }
+
+  @media (min-width: 48rem) {
+    .index .list > li { grid-column: span 6; }
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0e0f0c;
-      --surface: #171914;
-      --text: #eeefe6;
-      --muted: #a4a798;
-      --border: #33352d;
-      --accent-text: #c8f031;
-      --code-bg: #1f211b;
-      --screen: #191b15;
-      --marker: none;
-      --marker-ink: var(--accent);
-    }
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 16px/1.6 var(--sans);
-  }
-  a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-  a:hover { background: var(--accent); color: var(--on-accent); }
-  a:focus-visible, summary:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
 
-  header.top { border-bottom: var(--rule) solid var(--text); }
-  header.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-block: 14px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; }
-  .brand:hover { background: none; color: inherit; }
-  .brand svg { flex-shrink: 0; }
-  nav { display: flex; gap: 18px; font: 13px var(--mono); }
-  nav a { text-decoration: none; }
-
-  .hero { padding: clamp(48px, 9vw, 96px) 0 56px; }
-  .hero h1 { margin: 0 0 24px; font-size: clamp(38px, 7.4vw, 76px); font-weight: 700; line-height: 0.98; letter-spacing: -0.04em; text-wrap: balance; }
-  .hero h1 em { background: var(--marker); color: var(--marker-ink); font-style: normal; font-weight: 300; }
-  .hero p { margin: 0 0 32px; max-width: 60ch; font-size: 19px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn { display: inline-block; padding: 13px 22px; border: var(--rule) solid var(--text); color: var(--text); font-weight: 600; line-height: 1.2; text-decoration: none; }
-  .btn::after { content: " →"; content: " →" / ""; font-family: var(--mono); }
-  .btn.primary { background: var(--text); color: var(--bg); }
-  .btn:hover, .btn.primary:hover { background: var(--accent); color: var(--on-accent); }
-
-  .index { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--rule); margin: 0; padding: var(--rule); list-style: none; background: var(--text); }
-  .index a { display: block; height: 100%; padding: 16px 18px; background: var(--bg); color: inherit; text-decoration: none; }
-  .index a:hover { background: var(--accent); color: var(--on-accent); }
-  .index strong { display: block; letter-spacing: -0.01em; }
-  .index span { font-size: 14px; color: var(--muted); }
-  .index a:hover span { color: inherit; }
-
-  main { counter-reset: section; }
-  section { padding: 72px 0 0; counter-increment: section; }
-  h2 { margin: 0 0 12px; font-size: clamp(30px, 4.8vw, 46px); font-weight: 700; line-height: 1; letter-spacing: -0.04em; text-wrap: balance; }
-  h2::before { content: counter(section, decimal-leading-zero); content: counter(section, decimal-leading-zero) / ""; display: block; margin-bottom: 18px; color: var(--accent-text); font: 500 13px/1 var(--mono); letter-spacing: 0.08em; }
-  h2 + p { margin-top: 0; color: var(--muted); font-size: 18px; }
-
-  .feature { display: grid; grid-template-columns: minmax(0, 1fr) 282px; gap: 32px; align-items: start; padding: 32px 0; border-top: var(--rule) solid var(--text); scroll-margin-top: 16px; }
-  .feature.text-only { grid-template-columns: minmax(0, 1fr); }
-  .feature:first-of-type { margin-top: 32px; }
-  .feature h3 { margin: 12px 0 8px; font-size: 24px; line-height: 1.15; letter-spacing: -0.03em; }
-  .feature p, .feature ul { margin: 0 0 12px; max-width: 62ch; }
-  .feature ul { padding-left: 20px; }
-  .feature li { margin-bottom: 6px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; font: 500 11.5px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
-  .tag { padding: 2px 8px; border: 1px solid currentColor; }
-  .tag.auto { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
-  .where { font: 13px/1.5 var(--mono); color: var(--muted); }
-  figure { margin: 0; }
-  figure img { display: block; width: 100%; height: auto; border: var(--rule) solid var(--text); background: #fff; }
-
-  code, kbd { font: 0.875em/1.5 var(--mono); }
-  :not(pre) > code, kbd { padding: 2px 5px; background: var(--code-bg); overflow-wrap: anywhere; }
-  pre { margin: 0 0 12px; padding: 16px 18px; background: var(--screen); color: #eeefe6; overflow-x: auto; }
-  pre code { font-size: 13.5px; }
-
-  .steps { margin: 32px 0 0; padding: 0; list-style: none; counter-reset: step; }
-  .steps > li { position: relative; padding: 0 0 20px 48px; counter-increment: step; }
-  .steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; background: var(--accent); color: var(--on-accent); font: 600 13px/28px var(--mono); text-align: center; }
-  .steps p { margin: 0 0 10px; }
-  .note { margin: 0; padding: 14px 16px; border-left: 4px solid var(--accent); background: var(--surface); }
-
-  .support { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px 24px; align-items: center; margin: 40px 0 0; padding: 20px 24px; background: var(--accent); color: var(--on-accent); }
-  .support p { margin: 0; max-width: 60ch; }
-  .support a:not(.btn):hover { background: var(--on-accent); color: var(--accent); }
-  .support .btn { border-color: var(--on-accent); background: var(--on-accent); color: var(--accent); white-space: nowrap; }
-  .support .btn:hover { background: none; color: var(--on-accent); }
-  .support .btn:focus-visible { outline-color: var(--on-accent); }
-
-  footer { margin-top: 80px; padding: 24px 0 40px; border-top: var(--rule) solid var(--text); font: 12.5px/1.6 var(--mono); color: var(--muted); }
-  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-
-  @media (max-width: 720px) {
-    nav a.hide-sm { display: none; }
-    .feature { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-    figure { max-width: 282px; }
-    .support { grid-template-columns: auto minmax(0, 1fr); }
-    .support__btn { grid-column: 1 / -1; justify-self: start; }
+  @media (min-width: 62rem) {
+    .hero__facts { grid-column: 1 / 7; }
+    .hero__text { grid-column: 7 / 12; margin-top: clamp(2.5rem, calc(5 * var(--vw)), 4.5rem); }
+    .index .list > li { grid-column: span 4; }
+    .support__lead { grid-column: 1 / 7; }
+    .support__text { grid-column: 7 / 12; }
+    .feature { grid-template-rows: auto 1fr; }
+    .feature .row__body { grid-row: 1 / span 2; }
+    .feature__shot { grid-column: 1 / 6; }
+    .note { grid-column: 7 / 12; }
   }
 </style>
 </head>
-<body>
+<body id="top">
+<a class="skip-link" href="#content">Skip to content</a>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#top">
-      <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#c8f031"/><path d="M9 9h6v6H9zM17 17h6v6h-6z" fill="#111210"/><path d="M17 9h6v6h-6zM9 17h6v6H9z" fill="#111210" opacity=".45"/></svg>
-      Core Blocks Enhancer
-    </a>
-    <nav aria-label="Main">
-      <a class="hide-sm" href="#features">Features</a>
-      <a class="hide-sm" href="#install">Install</a>
-      <a href="https://github.com/corentin-gautier/core-blocks-enhancer/blob/main/CHANGELOG.md" rel="noopener" target="_blank">Changelog</a>
-      <a href="https://github.com/corentin-gautier/core-blocks-enhancer" rel="noopener" target="_blank">GitHub</a>
-    </nav>
-  </div>
+<header class="site-header grid grid--band">
+  <a class="wordmark" href="#top">
+    <span class="wordmark__mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 9h6v6H9zM17 17h6v6h-6z" fill="currentColor"/><path d="M17 9h6v6h-6zM9 17h6v6H9z" fill="currentColor" opacity=".45"/></svg>
+    </span>
+    <span>Core Blocks Enhancer</span>
+  </a>
+  <nav aria-label="Main">
+    <ul class="nav">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#install">Install</a></li>
+      <li><a href="https://github.com/corentin-gautier/core-blocks-enhancer/blob/main/CHANGELOG.md" rel="noopener" target="_blank">Changelog</a></li>
+    </ul>
+  </nav>
+  <p class="site-header__end small"><a href="https://github.com/corentin-gautier/core-blocks-enhancer" rel="noopener" target="_blank">GitHub</a></p>
 </header>
 
-<main id="top">
-  <div class="wrap">
+<main id="content">
 
-    <div class="hero">
-      <h1>WordPress core blocks, with the options they are <em>missing</em></h1>
-      <p>Core Blocks Enhancer is a free WordPress plugin that adds accessibility, SEO and performance options to the Gutenberg blocks you already use. No new blocks to learn, nothing changes until you turn an option on.</p>
-      <div class="actions">
-        <a class="btn primary" href="#install">Install the plugin</a>
-        <a class="btn" href="https://github.com/corentin-gautier/core-blocks-enhancer" rel="noopener" target="_blank">View on GitHub</a>
-      </div>
-    </div>
+  <section class="hero section grid">
+    <svg class="hero__waves" data-waves></svg>
+    <h1 class="hero__title display">
+      <small class="hero__kicker tag">Free WordPress plugin · Gutenberg core blocks</small>
+      WordPress core blocks, with the <span class="voice-design">options</span> they are <span class="mark">missing</span>
+    </h1>
 
-    <ul class="index">
-      <li><a href="#images"><strong>Image, Media &amp; Text</strong><span>Alt text for ranking, lazy loading</span></a></li>
-      <li><a href="#obfuscate"><strong>Button, Paragraph</strong><span>Link obfuscation</span></a></li>
-      <li><a href="#button-icon"><strong>Button</strong><span>Icon and aria-label</span></a></li>
-      <li><a href="#heading"><strong>Heading</strong><span>Aria heading level override</span></a></li>
-      <li><a href="#table"><strong>Table</strong><span>Scoped header cells, automatic</span></a></li>
-      <li><a href="#youtube"><strong>YouTube embed</strong><span>Click-to-load player, automatic</span></a></li>
+    <ul class="hero__facts facts">
+      <li><span class="tag">price</span><strong>Free, open source</strong></li>
+      <li><span class="tag">requires</span><strong>PHP 7.4+</strong></li>
+      <li><span class="tag">license</span><strong>GPL-3.0</strong></li>
     </ul>
 
-    <aside class="support" aria-label="Support the project">
-      <svg class="support__cup" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="currentColor" d="M2.5 5.5h15v7.5a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z"/><path fill="none" stroke="currentColor" stroke-width="2" d="M17.5 8h1.25a2.75 2.75 0 0 1 0 5.5H17.5"/><path fill="#ff5e5b" d="M10 15c-2-1.3-3.6-2.7-3.6-4.4a1.9 1.9 0 0 1 3.6-.9 1.9 1.9 0 0 1 3.6.9c0 1.7-1.6 3.1-3.6 4.4z"/></svg>
-      <p><strong>Core Blocks Enhancer is free and open source.</strong> If it saves you time on your WordPress projects, you can support its development with a coffee on Ko-fi.</p>
-      <a class="btn support__btn" href="https://ko-fi.com/corentingautier" rel="noopener" target="_blank">Support on Ko-fi</a>
-    </aside>
+    <div class="hero__text">
+      <p>Core Blocks Enhancer is a free WordPress plugin that adds accessibility, SEO and performance options to the Gutenberg blocks you already use. No new blocks to learn, nothing changes until you turn an option on.</p>
+      <p class="actions">
+        <a class="button" href="#install">Install the plugin →</a>
+        <a class="button button--ghost" href="https://github.com/corentin-gautier/core-blocks-enhancer" rel="noopener" target="_blank">View on GitHub →</a>
+      </p>
+    </div>
 
-    <section id="features">
-      <h2>What the plugin adds to each block</h2>
+    <nav class="index" aria-label="Features by block">
+      <ul class="list">
+        <li><a href="#images"><strong>Image, Media &amp; Text</strong>Alt text for ranking, lazy loading</a></li>
+        <li><a href="#obfuscate"><strong>Button, Paragraph</strong>Link obfuscation</a></li>
+        <li><a href="#button-icon"><strong>Button</strong>Icon and aria-label</a></li>
+        <li><a href="#heading"><strong>Heading</strong>Aria heading level override</a></li>
+        <li><a href="#table"><strong>Table</strong>Scoped header cells, automatic</a></li>
+        <li><a href="#youtube"><strong>YouTube embed</strong>Click-to-load player, automatic</a></li>
+      </ul>
+    </nav>
+  </section>
+
+  <aside class="support band grid grid--band" aria-label="Support the project">
+    <p class="support__lead subtitle">
+      <svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true"><path fill="currentColor" d="M2.5 5.5h15v7.5a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z"/><path fill="none" stroke="currentColor" stroke-width="2" d="M17.5 8h1.25a2.75 2.75 0 0 1 0 5.5H17.5"/><path fill="#c8f031" d="M10 15c-2-1.3-3.6-2.7-3.6-4.4a1.9 1.9 0 0 1 3.6-.9 1.9 1.9 0 0 1 3.6.9c0 1.7-1.6 3.1-3.6 4.4z"/></svg>
+      <strong>Core Blocks Enhancer is free and open source.</strong>
+    </p>
+    <div class="support__text">
+      <p>If it saves you time on your WordPress projects, you can support its development with a coffee on Ko-fi.</p>
+      <a class="button button--ghost" href="https://ko-fi.com/corentingautier" rel="noopener" target="_blank">Support on Ko-fi →</a>
+    </div>
+  </aside>
+
+  <section id="features" class="section grid">
+    <div class="sec-head">
+      <div class="row__head"><svg width="64" height="64" data-sign="wordpress"></svg><h2 class="section-title">What the plugin adds to each block</h2></div>
       <p>Each option lives in the sidebar of the block it applies to.</p>
+    </div>
 
-      <article class="feature" id="images">
-        <div>
-          <div class="tags"><span class="tag">SEO</span><span class="tag">Performance</span></div>
-          <h3>Image SEO and lazy loading</h3>
-          <p class="where">Image and Media &amp; Text blocks, "SEO &amp; Performance" panel</p>
+    <ul class="rows features">
+      <li class="feature" id="images">
+        <div class="row__head"><h3 class="row__title">Image SEO and lazy loading</h3></div>
+        <div class="row__body prose">
+          <ul class="chips"><li>SEO</li><li>Performance</li></ul>
+          <p class="tag">Image and Media &amp; Text blocks, "SEO &amp; Performance" panel</p>
           <p><strong>Use for ranking</strong> adds <code>aria-hidden="true"</code> to an illustrative image, so its alt text can be written for search engines without being read by assistive technologies.</p>
           <p><strong>Lazy load</strong>, on the Image block, forces <code>loading="lazy"</code> and removes any <code>fetchpriority</code> attribute.</p>
         </div>
-        <figure><img src="assets/image-ranking.png" width="277" height="158" loading="lazy" alt="The Use for ranking toggle in the image block sidebar"></figure>
-      </article>
+        <figure class="feature__shot"><img src="assets/image-ranking.png" width="277" height="158" loading="lazy" alt="The Use for ranking toggle in the image block sidebar"></figure>
+      </li>
 
-      <article class="feature" id="obfuscate">
-        <div>
-          <div class="tags"><span class="tag">SEO</span></div>
-          <h3>Link obfuscation</h3>
-          <p class="where">Button and Paragraph blocks, "SEO Options" panel</p>
+      <li class="feature" id="obfuscate">
+        <div class="row__head"><h3 class="row__title">Link obfuscation</h3></div>
+        <div class="row__body prose">
+          <ul class="chips"><li>SEO</li></ul>
+          <p class="tag">Button and Paragraph blocks, "SEO Options" panel</p>
           <p>Removes the links from the markup served to robots. Each <code>href</code> is replaced with a base64 encoded attribute, and a small front script opens the URL on click or on <kbd>Enter</kbd>.</p>
           <pre><code>&lt;a is="obf-link" role="link" tabindex="0"
    encoded-url="aHR0cHM6Ly9leGFtcGxlLmNvbQ=="&gt;Link&lt;/a&gt;</code></pre>
@@ -241,14 +206,14 @@
             <li>The front script is disallowed in <code>robots.txt</code>.</li>
           </ul>
         </div>
-        <figure><img src="assets/obfuscate.png" width="279" height="121" loading="lazy" alt="The Obfuscate toggle in the block sidebar"></figure>
-      </article>
+        <figure class="feature__shot"><img src="assets/obfuscate.png" width="279" height="121" loading="lazy" alt="The Obfuscate toggle in the block sidebar"></figure>
+      </li>
 
-      <article class="feature" id="button-icon">
-        <div>
-          <div class="tags"><span class="tag">Design</span><span class="tag">Accessibility</span></div>
-          <h3>Button icons and aria-label</h3>
-          <p class="where">Button block, "Button icon" and "Accessibility" panels</p>
+      <li class="feature" id="button-icon">
+        <div class="row__head"><h3 class="row__title">Button icons and aria-label</h3></div>
+        <div class="row__body prose">
+          <ul class="chips"><li>Design</li><li>Accessibility</li></ul>
+          <p class="tag">Button block, "Button icon" and "Accessibility" panels</p>
           <p>Pick any image from the media library and place it left or right of the button text.</p>
           <ul>
             <li><strong>SVG icons</strong> are used as a mask, so they can take a color or a gradient from the theme palette. "Don't replace colors" keeps the colors of the file.</li>
@@ -258,32 +223,32 @@
           </ul>
           <p><strong>Button label</strong> adds an <code>aria-label</code> to the button link.</p>
         </div>
-        <figure><img src="assets/button-icon.png" width="282" height="344" loading="lazy" alt="The Button icon panel with placement, color and size settings"></figure>
-      </article>
+        <figure class="feature__shot"><img src="assets/button-icon.png" width="282" height="344" loading="lazy" alt="The Button icon panel with placement, color and size settings"></figure>
+      </li>
 
-      <article class="feature" id="heading">
-        <div>
-          <div class="tags"><span class="tag">Accessibility</span></div>
-          <h3>Aria heading level</h3>
-          <p class="where">Heading block, "Accessibility Options" panel</p>
+      <li class="feature" id="heading">
+        <div class="row__head"><h3 class="row__title">Aria heading level</h3></div>
+        <div class="row__body prose">
+          <ul class="chips"><li>Accessibility</li></ul>
+          <p class="tag">Heading block, "Accessibility Options" panel</p>
           <p>Overrides the level announced to assistive technologies with <code>role="heading"</code> and <code>aria-level</code>, so a heading can look like an <code>h2</code> and be announced as an <code>h4</code>.</p>
           <p>"None" sets <code>role="presentation"</code> to take the heading out of the document outline.</p>
         </div>
-        <figure><img src="assets/heading-level.png" width="281" height="130" loading="lazy" alt="The heading level select in the heading block sidebar"></figure>
-      </article>
+        <figure class="feature__shot"><img src="assets/heading-level.png" width="281" height="130" loading="lazy" alt="The heading level select in the heading block sidebar"></figure>
+      </li>
 
-      <article class="feature text-only" id="table">
-        <div>
-          <div class="tags"><span class="tag">Accessibility</span><span class="tag auto">Automatic</span></div>
-          <h3>Accessible table headers</h3>
+      <li class="feature" id="table">
+        <div class="row__head"><h3 class="row__title">Accessible table headers</h3></div>
+        <div class="row__body prose">
+          <ul class="chips"><li>Accessibility</li><li class="chip--auto">Automatic</li></ul>
           <p>Every <code>&lt;th&gt;</code> of the Table block gets <code>scope="col"</code>.</p>
         </div>
-      </article>
+      </li>
 
-      <article class="feature text-only" id="youtube">
-        <div>
-          <div class="tags"><span class="tag">Performance</span><span class="tag auto">Automatic</span></div>
-          <h3>Lazy YouTube embeds</h3>
+      <li class="feature" id="youtube">
+        <div class="row__head"><h3 class="row__title">Lazy YouTube embeds</h3></div>
+        <div class="row__body prose">
+          <ul class="chips"><li>Performance</li><li class="chip--auto">Automatic</li></ul>
           <p>The YouTube iframe is replaced with a link showing the video thumbnail. The player is only loaded when the visitor clicks it, so nothing from the YouTube player is downloaded on page load.</p>
           <ul>
             <li>Supports <code>youtu.be/ID</code>, <code>youtube.com/watch?v=ID</code>, <code>/embed/ID</code>, <code>/shorts/ID</code> and <code>/live/ID</code> URLs.</li>
@@ -295,23 +260,30 @@
   hasConsent('youtube') ? resolve() : askConsent('youtube').then(resolve, reject);
 });</code></pre>
         </div>
-      </article>
+      </li>
 
-      <article class="feature text-only" id="language">
-        <div>
-          <div class="tags"><span class="tag">Accessibility</span></div>
-          <h3>Text language</h3>
+      <li class="feature" id="language">
+        <div class="row__head"><h3 class="row__title">Text language</h3></div>
+        <div class="row__body prose">
+          <ul class="chips"><li>Accessibility</li></ul>
           <p>Setting the <code>lang</code> and <code>dir</code> of a text selection is handled by the core "Language" format since 1.9.0. Content created with the plugin's previous toolbar button keeps its attributes when edited.</p>
         </div>
-      </article>
-    </section>
+      </li>
+    </ul>
+  </section>
 
-    <section id="install">
-      <h2>Install the WordPress plugin</h2>
+  <div class="grid"><svg class="rule" data-rule></svg></div>
+
+  <section id="install" class="section grid">
+    <div class="sec-head">
+      <h2 class="section-title">Install the WordPress plugin</h2>
       <p>Requires PHP 7.4 or later. The built files are in the repository, so there is no build step.</p>
+    </div>
 
-      <ol class="steps">
-        <li>
+    <ol class="rows steps">
+      <li>
+        <div class="row__head"><p class="row__year" aria-hidden="true">01</p></div>
+        <div class="row__body prose">
           <p><strong>With Composer.</strong> The package is not on Packagist, so declare the GitHub repository first.</p>
           <pre><code>composer config repositories.core-blocks-enhancer vcs https://github.com/corentin-gautier/core-blocks-enhancer
 composer require cgsoft/core-blocks-enhancer</code></pre>
@@ -319,27 +291,31 @@ composer require cgsoft/core-blocks-enhancer</code></pre>
           <p><strong>Or with Git.</strong> Clone the plugin into your plugins folder.</p>
           <pre><code>cd wp-content/plugins
 git clone https://github.com/corentin-gautier/core-blocks-enhancer.git</code></pre>
-        </li>
-        <li>
+        </div>
+      </li>
+      <li>
+        <div class="row__head"><p class="row__year" aria-hidden="true">02</p></div>
+        <div class="row__body prose">
           <p>Activate <strong>Core Blocks Enhancer</strong> in the Plugins screen.</p>
-        </li>
-        <li>
+        </div>
+      </li>
+      <li>
+        <div class="row__head"><p class="row__year" aria-hidden="true">03</p></div>
+        <div class="row__body prose">
           <p>Open a post and select an image, button, paragraph or heading. The new panels are in the block sidebar.</p>
-        </li>
-      </ol>
+        </div>
+      </li>
+    </ol>
 
-      <p class="note">The <code>robots.txt</code> rule that hides the front script from robots targets <code>/wp-content/plugins/core-blocks-enhancer/</code>. If the plugin is installed elsewhere, as with Bedrock's <code>app/plugins</code>, add your own rule for <code>build/front.min.js</code>.</p>
-    </section>
-
-  </div>
+    <p class="note prose">The <code>robots.txt</code> rule that hides the front script from robots targets <code>/wp-content/plugins/core-blocks-enhancer/</code>. If the plugin is installed elsewhere, as with Bedrock's <code>app/plugins</code>, add your own rule for <code>build/front.min.js</code>.</p>
+  </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>Core Blocks Enhancer, by <a href="https://corentingautier.dev/">Corentin Gautier</a>. Released under the <a href="https://github.com/corentin-gautier/core-blocks-enhancer/blob/main/LICENSE" rel="noopener" target="_blank">GPL-3.0</a> license.</span>
-    <span><a href="https://github.com/corentin-gautier/core-blocks-enhancer/issues" rel="noopener" target="_blank">Report an issue</a> · <a href="https://ko-fi.com/corentingautier" rel="noopener" target="_blank">Support on Ko-fi</a></span>
-  </div>
+<footer class="site-footer grid">
+  <p>Core Blocks Enhancer, by <a href="https://corentingautier.dev/">Corentin Gautier</a>. Released under the <a href="https://github.com/corentin-gautier/core-blocks-enhancer/blob/main/LICENSE" rel="noopener" target="_blank">GPL-3.0</a> license.</p>
+  <p><a href="https://github.com/corentin-gautier/core-blocks-enhancer/issues" rel="noopener" target="_blank">Report an issue</a> · <a href="https://ko-fi.com/corentingautier" rel="noopener" target="_blank">Support on Ko-fi</a></p>
 </footer>
 
+<script type="module" src="https://corentingautier.dev/design-system/lines.js"></script>
 </body>
 </html>
