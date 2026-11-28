@@ -8,7 +8,7 @@ The site in `docs/` is published by GitHub Pages at https://corentingautier.dev/
 
 ## Styling
 
-- Built on the shared design system: `https://corentingautier.dev/design-system/ds.css` (tokens, grid, header, type, chips, rows, lists, prose, footer) and `lines.js` (the hero waves, the rule before Install, the `wordpress` sign by the Features title).
+- Built on the shared design system: `https://corentingautier.dev/design-system/ds.css` (tokens, grid, header, type, chips, rows, lists, prose, footer) and `lines.js` (the rule before Install, the `wordpress` sign by the Features title).
 - The page's own CSS is the inline `<style>` after `ds.css`: only the hero layout, the block index, the Ko-fi band, the feature rows (screenshot under the title, text on the column 7 axis), the "Automatic" chip, the install step numbers and the note.
 - Dark only (`color-scheme: dark`, `theme-color` #111110), system fonts only.
 - Layout and rules of the system: see the design system doc in the portfolio repo (`corentin-gautier.github.io`, `backlog/docs/design-system.md`).
